@@ -113,7 +113,8 @@ Applikationen är klar, nu går vi vidare till konfiguration.
 
 ## Del 2: Skapa Manifest Repository
 
-> **Notera:** detta är inte samma github repository som vi byggde vår Python applikation i. Här skapar vi ett nytt repository som ska innehålla vår konfiguration.
+> [!IMPORTANT]
+> Detta är inte samma github-repository som vi byggde vår Python applikation i. Här skapar vi ett nytt repository som ska innehålla vår konfiguration.
 
 1. Logga in på ditt GitHub konto och skapa repositoryt `demo-python-app-config`. Gör det publikt och välj att skapa en README-fil.
 2. Klona repositoryt till din lokala dator, byt ut *jonas* till ditt användarnamn på GitHub:
@@ -316,7 +317,8 @@ I `demo-python-app`-repositoryt skapar du filen [](python-app-argocd.yaml):
 
 > Byt ut URLen i `.spec.source.repoURL` till din egen. Ändra `.spec.destination.namespace` till namnet på ditt namespace.
 
-[](python-app-argocd.yaml)
+> [!IMPORTANT]
+> I filen [](python-app-argocd.yaml) ska du också byta ut `DITT_NAMESPACE_HAR` till namnet på ditt OpenShift Project eller Kubernetes Namespace. Du får fram det med kommandot `oc project -q` .
 
 Kör `oc apply`:
 
@@ -485,9 +487,13 @@ ArgoCD har alltså helt automatiskt:
 
 För dig som vill jobba vidare med detta:
 
-- **Multi-stage build:** Skapa en Containerfile med multi-stage build och kör den genom pipeline.
-- **Semantic versioning:** Använd git tags för versioner istället för build numbers.
-- **Blue-Green deployment:** Implementera lösningen med två deployments.
+1. **Multi-stage build:** Skapa en `Containerfile` med multi-stage build och kör den genom pipeline.
+2. **Semantic versioning:** Använd git tags för versioner istället för build numbers.
+3. **Blue-Green deployment:** Implementera lösningen med två deployments.
+4. Undersök **Self-Healing** och **prune**. Ändra antalet replicas direkt i klustret och observera vad som händer. Ta sedan bort `Route`-manifestet ur Git och pusha. Vad händer? Notera skillnaden mellan *self-healing* och *prune*.
+5. Flytta inställningar till en `ConfigMap`. Låt Python-applikationen visa ett meddelande från en miljövariabel. Hantera meddelandet i en `ConfigMap` som versionshanteras tillsammans med manifesten.
+6. Lägg till **tester** i CI-steget. Skriv tester för `/` och `/health`. Kör dem i din pipeline före bygge och publicering. Inför sedan ett avsiktligt fel och se hur felet stoppar publiceringen av applikationen.
+7. Gör en studiekamrat till collaborator i ditt applikations-repo och ställ till det för varandra. Felsök och laga!
 
 ## Reflektion
 
@@ -498,6 +504,3 @@ I den här övningen har vi använt:
 - **Audit trail:** Historiken i git visar varenda ändring och deploy vi gjort.
 - **Rollback capability:** Genom att göra en revert i git får vi en automatisk rollback på vår applikation.
 - **Security:** Vi lagrar våra credentials i secrets, inte i kod.
-
-Vad tar du med dig från övningen?
-
