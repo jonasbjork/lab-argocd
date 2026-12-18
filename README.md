@@ -26,7 +26,7 @@ Dina bidrag gör denna resurs bättre för alla som använder den. Oavsett om de
 - Feedback på svårighetsnivå och innehåll
 - Kodexempel eller lösningsförslag
 
-> [!INFORMATION]
+> [!IMPORTANT]
 > **Vill du stöda arbetet?** Om du tycker att dessa laborationer är värdefulla för din undervisning 
 > eller dina studier, kan du överväga att [sponsra projektet](https://jonasbjork.me/). 
 > Det hjälper mig att fortsätta utveckla och förbättra materialet. 🙏
