@@ -4,12 +4,12 @@ on:
   push:
     branches: [ main ]
 
-env:  # ← Ska vara här (samma nivå som on:)
+env:
   IMAGE_REGISTRY: quay.io
   IMAGE_NAME: kurs/demo-python-app
   CONFIG_REPO: jonasbjork/demo-python-app-config
 
-jobs:  # ← Ska vara här (samma nivå som on:)
+jobs:
   build-and-push:
     runs-on: ubuntu-latest
 

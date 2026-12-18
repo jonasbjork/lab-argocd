@@ -261,7 +261,7 @@ Ditt container registry är nu förberett.
 
 ## Del 4: GitHub Actions CI Pipeline
 
-Nu går vi tillbaka till `demo-python-app` repositoryt. Det kan vara utmanande att hålla reda på vilket som är vilket, se till att vara nogrann så du är i rätt repository när du gör ändringar.
+Nu går vi tillbaka till `demo-python-app` repositoryt. Det kan vara utmanande att hålla reda på vilket som är vilket, se till att vara noggrann så du är i rätt repository när du gör ändringar.
 
 ```bash
 $ cd ~/demo-python-app
@@ -273,7 +273,7 @@ Skapa filen `.github/workflows/ci-cd.yaml`:
 > `IMAGE_NAME` Se till att ändra *kurs* till ditt användarnamn på quay! Det är inte robot account, utan ditt användarnamn du skall använda.
 > `CONFIG_REPO` Se till att ändra *jonasbjork* till ditt användarnamn på GitHub.
 
-ci-cd.yaml
+[](ci-cd.yaml)
 
 Nu behöver vi konfigurera lite i GitHub. Vi börjar med att skapa en GitHub token.
 
@@ -300,7 +300,7 @@ Nu skall vi sätta upp secrets i `demo-python-app` repositoryt. Öppna det i din
 7. Klicka på **New repository secret** igen
 8. Name: GIT_TOKEN, Secret: den token du precis skapade ovanför. Klicka på **Add secret**
 
-Nu har det blivit dags att lägga till ci-cd.yaml workflowen och pusha till GitHub.
+Nu har det blivit dags att lägga till [](ci-cd.yaml) workflowen och pusha till GitHub.
 
 ```bash
 $ git add .github/workflows/ci-cd.yaml
@@ -312,11 +312,11 @@ GitHub Actions (pipelinen) kommer köras automatiskt och är allt korrekt uppsat
 
 ## Del 5: Skapa ArgoCD Application
 
-I `demo-python-app`-repositoryt skapar du filen `python-app-argocd.yaml`:
+I `demo-python-app`-repositoryt skapar du filen [](python-app-argocd.yaml):
 
 > Byt ut URLen i `.spec.source.repoURL` till din egen. Ändra `.spec.destination.namespace` till namnet på ditt namespace.
 
-python-app-argocd.yaml
+[](python-app-argocd.yaml)
 
 Kör `oc apply`:
 
@@ -331,7 +331,7 @@ $ oc get pods
 $ oc get deployment python-app
 ```
 
-Använd kommandot `oc route` för att få fram URL till applikationen och kör sedan `curl`:
+Använd kommandot `oc get route` för att få fram URL till applikationen och kör sedan `curl`:
 
 ```bash
 $ curl ROUTE_URL
@@ -356,7 +356,7 @@ def info():
   }
 ```
 
-Skapa en tom rad mellan `}` på sista raden här ovanför och raden `if __main__` i filen.
+Skapa en tom rad mellan `}` på sista raden här ovanför och raden `if __name__` i filen.
 
 Spara filen. Starta den lokalt med `python app.py` och öppna en ny terminal där du skriver `curl localhost:8080/info` för att se att det fungerar. Avsluta applikationen med CTRL+C.
 
@@ -381,7 +381,7 @@ $ oc rollout status deployment/python-app
 $ oc get pods
 ```
 
-Testa också med `curl`, ROUTE_URL får du fram med `oc route`:
+Testa också med `curl`, ROUTE_URL får du fram med `oc get route`:
 
 ```bash
 $ curl ROUTE_URL/
@@ -493,7 +493,7 @@ För dig som vill jobba vidare med detta:
 
 I den här övningen har vi använt:
 
-- **Seperation of concerns:** CI bygger, CD driftsätter
+- **Separation of concerns:** CI bygger, CD driftsätter
 - **Git som source of truth:** Alla konfigurationsändringar sker i git.
 - **Audit trail:** Historiken i git visar varenda ändring och deploy vi gjort.
 - **Rollback capability:** Genom att göra en revert i git får vi en automatisk rollback på vår applikation.
