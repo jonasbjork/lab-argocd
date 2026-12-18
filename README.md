@@ -1,20 +1,17 @@
 # lab-argocd
 
-> ## ‼️ Notera
-> Instruktioner för hur du skall sätta upp RBAC regler så att eleverna kan göra laborationerna med 
-> egna användarkonton utan adminrättigheter saknas just nu, jag håller på och tar fram det.
-
 Laborationer som introducerar och visar hur ArgoCD fungerar.
-Laborationerna är byggda för, och testade med, 
-[Red Hat OpenShift Container Platform](https://www.redhat.com/en/technologies/cloud-computing/openshift) 
-och [GitHub.com](https://github.com).
+Laborationerna är byggda för, och testade med, [OKD](https://okd.io/) och [GitHub.com](https://github.com).
 
-- [Förberedelser](forberedelser/00-forberedelser.md) är instruktioner för lärare/utbildare för att sätta upp miljön som krävs.
-- [Lab 01: Enkel deployment med GitOps](lab01/01-enkel-deployment-med-gitops.md) Här får eleven lära sig hur hon, 
-via webbgränssnittet, skapar en ny Application i ArgoCD.
-- [Lab 02: CI/CD integration med ArgoCD](lab02/02-cicd-integration-argocd.md) Här får eleven lära sig 
-*seperation of concerns* och hur hon kan splitta applikation och klusterkonfiguration på två git-repositories, 
-som ändå samverkar.
+- [Lab 01: Enkel deployment med GitOps](lab01/README.md) Här får eleven lära sig hur hon, via webbgränssnittet, skapar en ny Application i ArgoCD.
+- [Lab 02: CI/CD integration med ArgoCD](lab02/README.md) Här får eleven lära sig *seperation of concerns* och hur hon kan splitta applikation och klusterkonfiguration på två git-repositories, som ändå samverkar.
+
+## Resurser
+
+- [OpenShift GitOps Docs](https://docs.openshift.com/gitops/latest/)
+- [OpenShift GitOps recommended practices](https://developers.redhat.com/blog/2025/03/05/openshift-gitops-recommended-practices)
+- [ArgoCD Getting Started](https://argo-cd.readthedocs.io/en/stable/getting_started/)
+- [ArgoCD Best Practices](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/)
 
 ## Bidra och stöd detta projekt
 
@@ -29,14 +26,14 @@ Dina bidrag gör denna resurs bättre för alla som använder den. Oavsett om de
 - Feedback på svårighetsnivå och innehåll
 - Kodexempel eller lösningsförslag
 
-**Vill du stöda arbetet?** Om du tycker att dessa laborationer är värdefulla för din undervisning 
-eller dina studier, kan du överväga att [sponsra projektet](https://patreon.com/jonasbjoerk). 
-Det hjälper mig att fortsätta utveckla och förbättra materialet. 🙏
+> [!INFORMATION]
+> **Vill du stöda arbetet?** Om du tycker att dessa laborationer är värdefulla för din undervisning 
+> eller dina studier, kan du överväga att [sponsra projektet](https://jonasbjork.me/). 
+> Det hjälper mig att fortsätta utveckla och förbättra materialet. 🙏
 
 ## Licens
 
-Dessa laborationer är licensierade under 
-[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/deed.sv).
+Dessa laborationer är licensierade under [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/deed.sv).
 
 Du är fri att:
 - **Dela** — kopiera och distribuera materialet i vilket medium eller format som helst
